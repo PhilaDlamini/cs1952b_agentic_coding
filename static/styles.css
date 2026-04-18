@@ -1,0 +1,261 @@
+:root {
+    --bg: #f4efe7;
+    --bg-panel: rgba(255, 255, 255, 0.82);
+    --text: #182228;
+    --muted: #5f6b72;
+    --accent: #0c6b58;
+    --accent-strong: #084c3e;
+    --line: rgba(24, 34, 40, 0.12);
+    --warm: #f1c27d;
+    --notice: #e4f4ec;
+    --shadow: 0 18px 45px rgba(18, 42, 36, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at top left, rgba(241, 194, 125, 0.35), transparent 38%),
+        linear-gradient(180deg, #fbf7f1 0%, var(--bg) 100%);
+}
+
+a {
+    color: var(--accent-strong);
+}
+
+.shell {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 32px 20px 64px;
+}
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    align-items: flex-start;
+    margin-bottom: 24px;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.nav form {
+    margin: 0;
+}
+
+.nav-user {
+    color: var(--muted);
+}
+
+.eyebrow {
+    margin: 0 0 10px;
+    color: var(--accent-strong);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.74rem;
+    font-weight: 700;
+}
+
+h1,
+h2,
+h3,
+label,
+button {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+}
+
+h2 {
+    margin-top: 0;
+}
+
+.lead {
+    font-size: 1.08rem;
+    line-height: 1.6;
+}
+
+.muted,
+.empty {
+    color: var(--muted);
+}
+
+.notice {
+    background: var(--notice);
+    border: 1px solid rgba(12, 107, 88, 0.16);
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-bottom: 24px;
+}
+
+.hero,
+.panel,
+.card {
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(8px);
+}
+
+.panel,
+.card {
+    border-radius: 22px;
+    padding: 24px;
+}
+
+.hero {
+    border-radius: 30px;
+    padding: 12px;
+}
+
+.stack {
+    display: grid;
+    gap: 20px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.button,
+button,
+input[type="submit"] {
+    appearance: none;
+    border: 0;
+    border-radius: 999px;
+    background: var(--accent);
+    color: white;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.98rem;
+    font-weight: 700;
+    min-height: 44px;
+    padding: 0 18px;
+    text-decoration: none;
+}
+
+.button.secondary {
+    background: white;
+    color: var(--accent-strong);
+    border: 1px solid var(--line);
+}
+
+select,
+textarea,
+input[type="text"],
+input[type="number"],
+input[type="file"] {
+    width: 100%;
+    border-radius: 16px;
+    border: 1px solid rgba(24, 34, 40, 0.16);
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--text);
+    font: inherit;
+    padding: 14px 16px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 14px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+}
+
+th {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 0.88rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.badge {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 0.82rem;
+}
+
+.badge-role {
+    background: rgba(12, 107, 88, 0.1);
+    color: var(--accent-strong);
+}
+
+.text-block {
+    margin: 0;
+    padding: 16px;
+    white-space: pre-wrap;
+    border-radius: 18px;
+    background: rgba(12, 107, 88, 0.06);
+    border: 1px solid rgba(12, 107, 88, 0.12);
+}
+
+.result-box {
+    border-left: 6px solid var(--warm);
+    padding-left: 16px;
+}
+
+.activity-list {
+    margin: 0;
+    padding-left: 20px;
+}
+
+@media (max-width: 760px) {
+    .shell {
+        padding: 20px 14px 40px;
+    }
+
+    .site-header {
+        flex-direction: column;
+    }
+
+    .panel,
+    .card {
+        padding: 18px;
+    }
+
+    table,
+    thead,
+    tbody,
+    th,
+    td,
+    tr {
+        display: block;
+    }
+
+    thead {
+        display: none;
+    }
+
+    td {
+        padding: 10px 0;
+    }
+}
+
